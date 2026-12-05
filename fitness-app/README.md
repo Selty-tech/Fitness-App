@@ -54,7 +54,7 @@ The [portfolio demo](https://fitness-app-demo-selty2.vercel.app/) uses the exist
 | `FITNESS_WEB_ORIGINS` | API host | Comma-separated frontend origins, including `https://fitness-app-demo-selty2.vercel.app` and the exact Vercel preview origin during testing. |
 | `VITE_API_BASE_URL` | Vercel Preview and Production | `https://selty-fitness-api.alwaysdata.net`. Vite reads this during the build. |
 
-The Alwaysdata site command uses a pinned GitHub commit. On first start for that revision, it downloads `server.js`, `database.js`, `package.json`, and `package-lock.json` into a release directory under `~/fitness-api-releases`, runs `npm ci --omit=dev`, and starts `node server.js`. For API updates, change the pinned commit in **Web → Sites → Configuration** and check the process logs. The host supplies the bind address and port.
+The Alwaysdata site command uses a pinned GitHub commit. On first start for that revision, it downloads `server.js`, `database.js`, `utils/validateRegistration.js`, `package.json`, and `package-lock.json` into a release directory under `~/fitness-api-releases`, runs `npm ci --omit=dev`, and starts `node server.js`. For API updates, change the pinned commit and review the file list in **Web → Sites → Configuration**, then check the process logs. The host supplies the bind address and port.
 
 The site command creates `~/fitness-data` before the API starts. SQLite initializes an empty database with the original `users` table on first run. Later releases reuse that file from outside the release directory. Keep local databases and backups off the host. Use fictional profile values and a unique test password for portfolio demo accounts.
 
