@@ -1,5 +1,6 @@
 import { useAuth } from '../context/AuthContext';
 import { useState } from 'react';
+import { validateRegistration } from '../utils/validateRegistration';
 
 function Register() {
   const { handleRegister, error } = useAuth();
@@ -11,9 +12,29 @@ function Register() {
   const [weightInput, setWeightInput] = useState('');
   const [heightInput, setHeightInput] = useState('');
   const [activityLevelInput, setActivityLevelInput] = useState('');
+  const [formError, setFormError] = useState('');
 
   const submitRegister = (event) => {
     event.preventDefault();
+    setFormError('');
+
+    const validationError = validateRegistration(
+      usernameInput,
+      passwordInput,
+      fullnameInput,
+      sexInput,
+      birthdateInput,
+      weightInput,
+      heightInput,
+      activityLevelInput,
+    );
+
+    if (validationError){
+      setFormError(validationError);
+      return;
+    };
+
+
     handleRegister(
       usernameInput,
       passwordInput,
@@ -25,8 +46,10 @@ function Register() {
       activityLevelInput,
     );
   };
+
+
   return (
-   <form onSubmit={submitRegister} >
+    <form onSubmit={submitRegister}>
       <input
         type="text"
         placeholder="Username"
@@ -47,12 +70,15 @@ function Register() {
         value={fullnameInput}
         onChange={(event) => setFullnameInput(event.target.value)}
       />
-      <input
-        type="text"
-        placeholder="Sex"
+
+      <select
         value={sexInput}
         onChange={(event) => setSexInput(event.target.value)}
-      />
+      >
+        <option value="">Select sex</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+      </select>
 
       <input
         type="date"
@@ -75,19 +101,25 @@ function Register() {
         onChange={(event) => setHeightInput(event.target.value)}
       />
 
-      <input
-        type="text"
-        placeholder="Activitylevel"
+      <select
         value={activityLevelInput}
         onChange={(event) => setActivityLevelInput(event.target.value)}
-      />
-
+      >
+        <option value="">Select activity level</option>
+        <option value="sedentary">Sedentary</option>
+        <option value="lightlyActive">Lightly Active</option>
+        <option value="moderatelyActive">Moderately Active</option>
+        <option value="veryActive">Very Active</option>
+        <option value="extraActive">Extra Active</option>
+      </select>
+        
       
-        <button type="submit">Register</button>
-        {error&& <p>{error}</p>} 
-      </form>
+
+      <button type="submit">Register</button>
+      {error && <p>{error}</p>}
+      {formError && <p>{formError}</p>}
+    </form>
   );
-};
+}
 
 export default Register;
-
